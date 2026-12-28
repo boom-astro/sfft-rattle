@@ -17,6 +17,8 @@ It covers `subtract_pair` on CPUs: alignment, PSF matching, fit, repeated fit wi
 
 The images are the same as those of sfft-rs: as many pixels are fitted, and no pixel changes by more than 0.1% of the noise in 7 pairs and 1.2% in the last one.
 
+The port has gotten faster since: it now computes one sine per axis for each pixel, as sfft-rs does. Built with rustc, it went from 2.7 to 1.8 s on 1 core, next to 2.6 s for sfft-rs on the same day. The build with Rattle has not been timed again.
+
 ## Building
 
 Rattle has to be built from source first, with `./bootstrap.sh` in its `rattle` folder: about 3 hours on 32 cores. Then:
