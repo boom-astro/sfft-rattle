@@ -1,0 +1,11 @@
+[package]
+name = "compare"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]
+
+[dependencies]
+sfft-rs = { path = "../../sfft-rs" }
+forced-phot = { path = "../../sfft-rs/phot" }
+ndarray = "0.17.2"
