@@ -1,4 +1,4 @@
-use std::f64::consts::PI;
+use std::f64::consts::FRAC_PI_3;
 
 use crate::grid::{Grid, Pixel};
 use crate::missing::fill_in_place;
@@ -25,11 +25,6 @@ struct Weights {
     before: usize,
 }
 
-fn sinc(v: f64) -> f64 {
-    let v = v * PI;
-    if v == 0.0 { 1.0 } else { v.sin() / v }
-}
-
 impl Interpolation {
     fn weights(self, t: f64) -> Weights {
         if self == Interpolation::Bilinear {
@@ -39,13 +34,27 @@ impl Interpolation {
                 before: 0,
             };
         }
+        // The nearest pixel's distance is the one whose sine must be exact.
+        let nearest = t.round();
+        let near = t - nearest;
         let mut values = [0.0; 6];
+        if near.abs() < f64::EPSILON {
+            values[2 + nearest as usize] = 1.0;
+            return Weights {
+                values,
+                count: 6,
+                before: 2,
+            };
+        }
+        // Up to a shared factor, the others' are thirds of a turn away.
+        let (sin, cos) = (near * FRAC_PI_3).sin_cos();
+        let (half, side) = (-0.5 * sin, 0.866_025_403_784_438_6 * cos);
+        let sines = [sin, half - side, half + side];
         let mut sum = 0.0;
         for i in 0..6 {
-            let d = t + 2.0 - i as f64;
-            if d.abs() < 3.0 {
-                values[i] = sinc(d) * sinc(d / 3.0);
-            }
+            let pixels = 2 + nearest as usize + 3 - i;
+            let d = near + pixels as f64 - 3.0;
+            values[i] = sines[pixels % 3] / (d * d);
             sum += values[i];
         }
         for w in &mut values {

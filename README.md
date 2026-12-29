@@ -10,12 +10,12 @@ It covers `subtract_pair` on CPUs: alignment, PSF matching, fit, repeated fit wi
 
 | | 1 core | 16 cores |
 |---|---|---|
-| sfft-rs before [its latest speedup](https://github.com/boom-astro/sfft-rs/pull/6) | 4.2 | 1.15 |
-| sfft-rs | 2.5 | 0.92 |
-| This port, built with Rattle | 3.5 | 1.01 |
-| This port, built with rustc | 2.9 | 1.05 |
+| sfft-rs before [its latest speedup](https://github.com/boom-astro/sfft-rs/pull/8) | 2.4 | 0.91 |
+| sfft-rs | 1.5 | 0.67 |
+| This port, built with Rattle | 2.4 | 0.75 |
+| This port, built with rustc | 1.8 | 0.71 |
 
-The images are the same as those of sfft-rs: as many pixels are fitted, and no pixel changes by more than 0.1% of the noise in 7 pairs and 1.2% in the last one.
+The images are the same as those of sfft-rs: as many pixels are fitted, and no pixel changes by more than 0.05% of the noise in 7 pairs and 0.2% in the last one.
 
 ## Building
 
