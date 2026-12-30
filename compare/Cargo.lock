@@ -108,7 +108,7 @@ version = "0.1.0"
 dependencies = [
  "forced-phot",
  "ndarray",
- "sfft-rs",
+ "skydiff",
 ]
 
 [[package]]
@@ -349,7 +349,7 @@ dependencies = [
  "saphyr-parser",
  "serde",
  "serde_json",
- "sfft-rs",
+ "skydiff",
  "thiserror 2.0.27",
 ]
 
@@ -1201,19 +1201,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "sfft-rs"
-version = "0.1.0"
-dependencies = [
- "faer",
- "flate2",
- "ndarray",
- "rayon",
- "realfft",
- "rustfft",
- "thiserror 2.0.27",
-]
-
-[[package]]
 name = "sharded-slab"
 version = "0.1.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1242,6 +1229,19 @@ checksum = "fe0bb60b4d32f2b470fe03345e9595395ea33f6ae1e41d2b2d83a8d7efe03fab"
 dependencies = [
  "adler32furious",
  "crc32fast",
+]
+
+[[package]]
+name = "skydiff"
+version = "0.1.0"
+dependencies = [
+ "faer",
+ "flate2",
+ "ndarray",
+ "rayon",
+ "realfft",
+ "rustfft",
+ "thiserror 2.0.27",
 ]
 
 [[package]]

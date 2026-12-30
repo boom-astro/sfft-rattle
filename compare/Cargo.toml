@@ -6,6 +6,6 @@ edition = "2024"
 [workspace]
 
 [dependencies]
-sfft-rs = { path = "../../sfft-rs" }
-forced-phot = { path = "../../sfft-rs/phot" }
+skydiff = { path = "../../skydiff" }
+forced-phot = { path = "../../skydiff/phot" }
 ndarray = "0.17.2"
