@@ -4,7 +4,7 @@ use std::time::Instant;
 
 use ndarray::{Array2, ArrayView2};
 use phot::{Exposure, Image, Tie};
-use sfft::{Basis, Changes, Fits, Interpolation, Mapping, Model, Scaling, residual, subtract_pair};
+use skydiff::{Basis, Changes, Fits, Interpolation, Mapping, Model, Scaling, residual, subtract_pair};
 
 type Res<T> = Result<T, Box<dyn std::error::Error>>;
 
@@ -134,8 +134,8 @@ impl Input {
 }
 
 impl Side {
-    fn view(&self) -> sfft::Exposure<'_, f32> {
-        sfft::Exposure {
+    fn view(&self) -> skydiff::Exposure<'_, f32> {
+        skydiff::Exposure {
             image: self.image.view(),
             variance: self.variance.view(),
             psf: self.psf.view(),
